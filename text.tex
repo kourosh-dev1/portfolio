@@ -1,0 +1,150 @@
+/*=============== VARIABLES CSS ===============*/
+/* تعریف متغیرهای سراسری پروژه */
+:root {
+  /* ارتفاع هدر سایت */
+  --header-height: 3.5rem;
+
+  /*========== Colors ==========*/
+  /* 
+    سیستم رنگ‌بندی با HSL
+    با تغییر مقدار hue، کل تم سایت تغییر می‌کند
+
+    رنگ پیش‌فرض: Cyan
+    امکان تغییر به آبی، سبز، بنفش، نارنجی و ...
+  */
+
+  /* رنگ اصلی پروژه (کنترل‌کننده تم سایت) */
+  --hue: 180;
+
+  /* رنگ اصلی سایت */
+  --first-color: hsl(var(--hue), 80%, 48%);
+
+  /* رنگ جایگزین برای حالت hover */
+  --first-color-alt: hsl(var(--hue), 80%, 44%);
+
+  /* رنگ متن‌های روشن */
+  --white-color: hsl(var(--hue), 8%, 92%);
+
+  /* رنگ متن‌های تیره */
+  --black-color: hsl(var(--hue), 4%, 8%);
+
+  /* رنگ متن‌های خاکستری */
+  --gray-color: hsl(var(--hue), 4%, 50%);
+
+  /* رنگ پس‌زمینه اصلی سایت */
+  --body-color: hsl(var(--hue), 8%, 8%);
+
+  /* رنگ پس‌زمینه کارت‌ها و کانتینرها */
+  --container-color: hsl(var(--hue), 8%, 12%);
+
+  /*========== Font and typography ==========*/
+  /* 
+    0.5rem = 8px
+    1rem = 16px
+    سیستم تایپوگرافی پروژه
+  */
+
+  /* فونت اصلی سایت (فارسی) */
+  --body-font: Vazirmatn, sans-serif;
+
+  /* بزرگ‌ترین سایز متن (Hero Section) */
+  --bigger-font-size: 2.2rem;
+
+  /* سایز تیتر اصلی */
+  --h1-font-size: 1.7rem;
+
+  /* سایز تیتر سطح دوم */
+  --h2-font-size: 1.45rem;
+
+  /* سایز تیتر سطح سوم */
+  --h3-font-size: 1.2rem;
+
+  /* سایز متن عادی */
+  --normal-font-size: 1rem;
+
+  /* سایز متن کوچک */
+  --small-font-size: 0.813rem;
+
+  /*========== Font weight ==========*/
+  /* وزن فونت‌ها */
+  --font-light: 300;
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semi-bold: 600;
+
+  /*========== z index ==========*/
+  /* لایه‌بندی عناصر */
+  --z-tooltip: 10; /* تولتیپ‌ها */
+  --z-fixed: 100;  /* هدر و عناصر ثابت */
+}
+
+/*========== Responsive typography ==========*/
+/* تغییر سایز فونت‌ها در نمایشگرهای بزرگ */
+@media screen and (min-width: 1150px) {
+  :root {
+    --bigger-font-size: 3.2rem;
+    --h1-font-size: 2.45rem;
+    --h2-font-size: 1.7rem;
+    --h3-font-size: 1.45rem;
+    --normal-font-size: 1.2rem;
+    --small-font-size: 1rem;
+  }
+}
+
+/*=============== BASE ===============*/
+/* ریست اولیه استایل مرورگر */
+* {
+  box-sizing: border-box; /* جلوگیری از به‌هم‌ریختگی سایز */
+  padding: 0;             /* حذف padding پیش‌فرض */
+  margin: 0;              /* حذف margin پیش‌فرض */
+}
+
+/* اسکرول نرم در کل سایت */
+html {
+  scroll-behavior: smooth;
+}
+
+/* یکدست‌سازی فونت در کل پروژه */
+body,
+button,
+input,
+textarea {
+  font: var(--font-light) var(--normal-font-size) var(--body-font);
+}
+
+/* تنظیم رنگ پس‌زمینه و متن سایت */
+body {
+  background-color: var(--body-color);
+  color: var(--white-color);
+}
+
+/* حذف استایل پیش‌فرض دکمه‌ها */
+button {
+  outline: none;
+  border: none;
+}
+
+/* وزن پیش‌فرض تیترها */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: var(--font-semi-bold);
+}
+
+/* حذف استایل لیست‌ها */
+ul {
+  list-style: none;
+}
+
+/* حذف خط زیر لینک‌ها */
+a {
+  text-decoration: none;
+}
+
+/* تنظیم استاندارد تصاویر */
+img {
+  display: block;     /* حذف فاصله اضافی */
+  max-width: 100%;    /* جلوگیری از خروج از کانتینر */
+  height: auto;       /* حفظ نسبت تصویر */
+}
